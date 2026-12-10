@@ -24,6 +24,30 @@
           "value": "阶乘商给出的整除条件精确刻画了 $n>0$ 时 $2n+1$ 为奇素数的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The conjecture excludes the sequence term at n = 0, where 1 divides the sum and 1 is nonprime. The first covered index is n = 1.",
+        "correspondence": {
+          "conclusion": "The natural number 2n+1 divides the sum of the sequence term and 2^n exactly when that same natural number is prime.",
+          "correspondence": "Lean takes a natural n with 0 < n, expands the sequence term to the exact natural quotient, and uses natural divisibility, a biconditional and Nat primality.",
+          "definitions": "NAME defines the sequence as the factorial of twice the index divided by two to the index power. The n even factors of that factorial supply the denominator exactly.",
+          "hypotheses": "OFFSET places the first sequence term at zero. The explicit condition n greater than zero in COMMENTS restricts the conjecture to the positive natural indices.",
+          "reviewer": "site-review-MBgm-AaE2CqGJdl9M5-4qqktr_1eh9ZZutvMfamDdbs",
+          "scope": "The source asks one biconditional. The fixed target includes its full positive-index range and both implications in one proposition.",
+          "source_statement": "OEIS A000680 COMMENTS records Schulte’s 5 October 2025 conjecture for every positive index and uses the words “if and only if” to relate divisibility and primality."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural-number factorial, exponentiation, division, divisibility and primality. The fixed Trureturing reference supplies the separate proof.",
+        "domains": "The index, the factorial quotient, the sum, and the divisor are natural numbers. Positive integers in the English wording correspond to naturals satisfying 0 < n.",
+        "evidence": {
+          "audit_sha256": "727b2b686db63c61ab18dfeb248bfb19065d4f24e183379d18bc4f097f85b6e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30fbb8c5349f9a24df903ee851ea55fc2359e401cdba37a5c0757abca4387f7f"
+        },
+        "nonvacuity": "The guard holds at n = 1, where a(1) = 1 and the prime 3 divides the sum 3. At n = 4 the composite 9 leaves remainder 7 on dividing the sum 2536.",
+        "preparer": "site-publication-bb3a260f9e798f424d25b200a143febc585e1c33",
+        "reviewer": "site-review-MBgm-AaE2CqGJdl9M5-4qqktr_1eh9ZZutvMfamDdbs",
+        "source_sha256": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027",
+        "target_digest": "27848a0254cbaece146598af8176977b95d92e63ef68c585ce8e8a669ea82688"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "bb3a260f9e798f424d25b200a143febc585e1c33",
         "sha256": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27848a0254cbaece146598af8176977b95d92e63ef68c585ce8e8a669ea82688"
     }
   }
