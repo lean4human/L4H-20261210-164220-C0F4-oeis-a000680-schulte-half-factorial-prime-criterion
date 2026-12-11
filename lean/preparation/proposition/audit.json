@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first covered index is n = 1. The statement excludes n = 0, where the divisibility would hold and primality would fail.",
+      "clause": "schulte-biconditional",
+      "conclusion": "The left side says that 2n+1 divides a(n) plus 2^n and the right side says 2n+1 is prime. The equivalence requires both implications.",
+      "definitions": "The sequence term in the divisor test is the exact factorial quotient from NAME. The Lean expression expands a(n) and adds the same 2^n.",
+      "dependencies": "Mathlib supplies the standard natural-number operations and predicates used by this proposition. The OEIS sequence enters through the expanded expression for its term.",
+      "hypotheses": "The positive-index guard is the only hypothesis of the criterion. It leaves both prime and composite values of the odd number 2n+1 in scope.",
+      "nonvacuity": "At n = 1 the divisor is the prime 3 and the sum is 3. At n = 4 the divisor is the composite 9 and the sum is 2536, with remainder 7.",
+      "quantifiers": "The source asks about every positive index. Lean universally quantifies n over the naturals and applies the guard 0 < n.",
+      "scope_and_credit": "The complete criterion is Schulte’s dated conjecture. Fried later announced a written proof, and the pinned Trureturing theorem covers both directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET starts the sequence at zero, and COMMENTS starts the criterion at one. At n = 1 natural division gives 2! divided by 2, which is 1.",
+      "clause": "positive-natural-index-and-exact-quotient",
+      "conclusion": "The natural quotient denotes the sequence term used on the divisibility side of the biconditional for every index admitted by the guard.",
+      "definitions": "Among the factors of (2n)! are 2, 4, through 2n, so the factorial is divisible by 2^n. Lean natural division therefore returns the exact quotient.",
+      "dependencies": "The meaning of the fragment uses Mathlib’s natural-number factorial and standard natural division. Exactness follows from the factors of the factorial.",
+      "hypotheses": "The manuscript’s natural-index assumption and strict positivity are represented by n : ℕ and 0 < n in the frozen target.",
+      "nonvacuity": "Positive natural indices exist and the denominator is a nonzero power of two. For example, n = 2 gives the exact quotient 24 divided by 4.",
+      "quantifiers": "The domain clarification applies to each n quantified in the criterion, and the quotient uses the same index as the divisor and power.",
+      "scope_and_credit": "NAME and OFFSET give the sequence definition and indexing. Schulte’s own comment supplies the separate positivity condition on the criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30fbb8c5349f9a24df903ee851ea55fc2359e401cdba37a5c0757abca4387f7f",
+  "repository": "lean4human/L4H-20261210-164220-C0F4-oeis-a000680-schulte-half-factorial-prime-criterion",
+  "reviewer_operation": "site-review-MBgm-AaE2CqGJdl9M5-4qqktr_1eh9ZZutvMfamDdbs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME, OFFSET and dated COMMENTS in the fixed OEIS record give the factorial-quotient sequence, its natural indexing and Schulte’s single conjecture for all positive indices. The two frozen excerpts account for the exact quotient, the positive-index guard and the biconditional with its original divisor and sum. Both implications are expressed by Lean’s equivalence, and the later Fried comment answers that same conjecture.",
+  "source_digest": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027",
+  "target_id": "proposition"
+}

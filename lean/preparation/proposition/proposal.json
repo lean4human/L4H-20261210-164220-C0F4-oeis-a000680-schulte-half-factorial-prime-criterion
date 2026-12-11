@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)=(2n)!/2^n$ be OEIS sequence A000680. Prove that for every positive integer $n$, $(2n+1)\\mid\\bigl(a(n)+2^n\\bigr)$ if and only if $2n+1$ is prime.",
+      "id": "schulte-biconditional",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ((2 * n + 1) ∣ ((2 * n).factorial / 2 ^ n + 2 ^ n) ↔ (2 * n + 1).Prime)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is a natural number with $n>0$. The quotient $(2n)!/2^n$ is exact in $\\mathbb{N}$.",
+      "id": "positive-natural-index-and-exact-quotient",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ((2 * n + 1) ∣ ((2 * n).factorial / 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb3a260f9e798f424d25b200a143febc585e1c33",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both directions of the divisibility criterion for every positive natural index using the factorial quotient in OEIS A000680.",
+      "credit": "Werner Schulte posed the conjecture in OEIS A000680 on 5 October 2025. Sela Fried announced the written proof on 24 November 2025. Trureturing contributors provide the pinned Lean theorem.",
+      "motivation": "Schulte asks whether divisibility of the sequence term plus a power of two by the odd number associated with the index characterizes primality.",
+      "statement": "Let $a(n)=(2n)!/2^n$ be OEIS sequence A000680. Prove that for every positive integer $n$, $(2n+1)\\mid\\bigl(a(n)+2^n\\bigr)$ if and only if $2n+1$ is prime.",
+      "title": "Schulte’s factorial-quotient primality criterion for OEIS A000680"
+    },
+    "zh": {
+      "contribution": "Lean 目标沿用 OEIS A000680 的阶乘商，形式化每个正自然数下标的素性判据及其两个方向。",
+      "credit": "Werner Schulte 于 2025 年 10 月 5 日在 OEIS A000680 中提出猜想。Sela Fried 于同年 11 月 24 日宣布书面证明。固定的 Lean 定理由 Trureturing 贡献者提供。",
+      "motivation": "Schulte 提问，数列项与二的同次幂之和能否通过整除条件刻画奇素数。",
+      "statement": "设 OEIS 数列 A000680 为 $a(n)=(2n)!/2^n$。证明对每个正整数 $n$，$(2n+1)\\mid\\bigl(a(n)+2^n\\bigr)$ 当且仅当 $2n+1$ 是素数。",
+      "title": "Schulte 的 OEIS A000680 阶乘商素性判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164220-C0F4-oeis-a000680-schulte-half-factorial-prime-criterion",
+  "review_scope": {
+    "boundary_cases": "The conjecture excludes the sequence term at n = 0, where 1 divides the sum and 1 is nonprime. The first covered index is n = 1.",
+    "correspondence": {
+      "conclusion": "The natural number 2n+1 divides the sum of the sequence term and 2^n exactly when that same natural number is prime.",
+      "correspondence": "Lean takes a natural n with 0 < n, expands the sequence term to the exact natural quotient, and uses natural divisibility, a biconditional and Nat primality.",
+      "definitions": "NAME defines the sequence as the factorial of twice the index divided by two to the index power. The n even factors of that factorial supply the denominator exactly.",
+      "hypotheses": "OFFSET places the first sequence term at zero. The explicit condition n greater than zero in COMMENTS restricts the conjecture to the positive natural indices.",
+      "reviewer": "site-review-MBgm-AaE2CqGJdl9M5-4qqktr_1eh9ZZutvMfamDdbs",
+      "scope": "The source asks one biconditional. The fixed target includes its full positive-index range and both implications in one proposition.",
+      "source_statement": "OEIS A000680 COMMENTS records Schulte’s 5 October 2025 conjecture for every positive index and uses the words “if and only if” to relate divisibility and primality."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural-number factorial, exponentiation, division, divisibility and primality. The fixed Trureturing reference supplies the separate proof.",
+    "domains": "The index, the factorial quotient, the sum, and the divisor are natural numbers. Positive integers in the English wording correspond to naturals satisfying 0 < n.",
+    "nonvacuity": "The guard holds at n = 1, where a(1) = 1 and the prime 3 divides the sum 3. At n = 4 the composite 9 leaves remainder 7 on dividing the sum 2536.",
+    "preparer": "site-publication-bb3a260f9e798f424d25b200a143febc585e1c33",
+    "reviewer": "site-review-MBgm-AaE2CqGJdl9M5-4qqktr_1eh9ZZutvMfamDdbs",
+    "source_sha256": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027",
+    "target_digest": "27848a0254cbaece146598af8176977b95d92e63ef68c585ce8e8a669ea82688"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "OEIS A000680, COMMENTS (%C), the conjecture signed Werner Schulte and dated 5 October 2025. NAME (%N) defines $a(n)$ and OFFSET (%O) gives the starting index.",
+    "path": "README.md",
+    "prior_credit": "Sela Fried announced a proof of Schulte’s conjecture in OEIS A000680 on 24 November 2025, with a proof linked in LINKS. The fixed Trureturing theorem proves both implications for every positive natural index.",
+    "revision": "bb3a260f9e798f424d25b200a143febc585e1c33",
+    "sha256": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027"
+  },
+  "source_digest": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027",
+  "sources": {
+    "README.md": {
+      "sha256": "67b79c2cc9bee332283a78712f350738ef4b90e625d3106ea04e53a19fc50027"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((2 * n + 1) ∣ ((2 * n).factorial / 2 ^ n + 2 ^ n) ↔ (2 * n + 1).Prime)\n",
+    "state": "preparing",
+    "target_digest": "27848a0254cbaece146598af8176977b95d92e63ef68c585ce8e8a669ea82688"
+  },
+  "target_id": "proposition"
+}
